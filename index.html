@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="一份简单、真诚的生日问候。">
+  <title>For Your Day · 生日快乐</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d0d0d;
+      --panel: #151515;
+      --text: #f4f1e9;
+      --muted: #aaa69d;
+      --gold: #c9aa69;
+      --gold-soft: rgba(201,170,105,.18);
+      --line: rgba(231,218,190,.18);
+      --serif: Georgia, "Times New Roman", "Noto Serif SC", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: var(--text); font-family: var(--sans);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(201,170,105,.10), transparent 42%),
+        radial-gradient(ellipse at 100% 80%, rgba(255,255,255,.035), transparent 35%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.13'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+    button { font: inherit; }
+    .shell { position: relative; z-index: 1; width: min(100% - 40px, 760px); margin: 0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; padding:26px 0; border-bottom:1px solid var(--line); }
+    .brand { font: 12px var(--serif); letter-spacing:.22em; color:var(--gold); text-transform:uppercase; }
+    .edition { font-size:11px; letter-spacing:.12em; color:var(--muted); }
+    main { padding: 68px 0 46px; }
+    .eyebrow { display:flex; align-items:center; gap:12px; color:var(--gold); font-size:11px; letter-spacing:.22em; text-transform:uppercase; }
+    .eyebrow::before { content:""; width:28px; height:1px; background:var(--gold); }
+    h1 { margin:24px 0 14px; font: clamp(46px, 10vw, 82px)/.98 var(--serif); font-weight:400; letter-spacing:-.045em; }
+    h1 span { display:block; color:var(--gold); font-style:italic; }
+    .intro { max-width:480px; color:#bdb8ae; font-size:14px; line-height:1.9; }
+    .date-card {
+      margin:42px 0 28px; padding:24px 26px; border:1px solid var(--line); border-radius:3px;
+      background:linear-gradient(135deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+      display:flex; align-items:center; justify-content:space-between; gap:18px;
+    }
+    .date-label { color:var(--muted); font-size:11px; letter-spacing:.16em; }
+    .date-value { margin-top:8px; font: clamp(23px,5vw,31px) var(--serif); letter-spacing:.04em; }
+    .date-mark { width:48px; height:48px; border:1px solid rgba(201,170,105,.5); border-radius:50%; display:grid; place-items:center; color:var(--gold); font:20px var(--serif); flex:none; }
+    .countdown { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:24px 0 34px; }
+    .time-unit { text-align:center; padding:17px 5px 14px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); }
+    .time-number { display:block; font: clamp(26px,6vw,36px) var(--serif); color:var(--text); font-variant-numeric:tabular-nums; }
+    .time-name { display:block; margin-top:6px; color:var(--muted); font-size:10px; letter-spacing:.12em; }
+    .actions { display:flex; flex-wrap:wrap; gap:12px; }
+    .btn { min-height:48px; padding:0 22px; border:1px solid var(--gold); border-radius:2px; cursor:pointer; transition:.2s ease; letter-spacing:.04em; }
+    .btn-primary { color:#15120c; background:var(--gold); }
+    .btn-primary:hover { background:#dfc58f; transform:translateY(-2px); }
+    .btn-ghost { color:var(--text); background:transparent; border-color:var(--line); }
+    .btn-ghost:hover { border-color:var(--gold); color:var(--gold); }
+    .section { margin-top:76px; padding-top:28px; border-top:1px solid var(--line); }
+    .section-kicker { color:var(--gold); font-size:10px; letter-spacing:.2em; }
+    .section h2 { margin:14px 0 16px; font: clamp(27px,6vw,39px) var(--serif); font-weight:400; }
+    .message {
+      display:none; margin-top:22px; padding:26px; border:1px solid rgba(201,170,105,.32);
+      background:linear-gradient(145deg, rgba(201,170,105,.09), rgba(255,255,255,.015));
+      animation: rise .55s ease both;
+    }
+    .message.show { display:block; }
+    .message p { margin:0 0 14px; color:#ddd8ce; font-size:14px; line-height:2.05; }
+    .message p:last-child { margin-bottom:0; }
+    .signature { margin-top:22px; color:var(--gold); font:italic 19px var(--serif); }
+    .quote { margin:28px 0 0; padding-left:18px; border-left:1px solid var(--gold); color:#aaa69d; font:italic 17px/1.8 var(--serif); }
+    footer { padding:30px 0 42px; border-top:1px solid var(--line); color:#77736c; font-size:10px; letter-spacing:.1em; display:flex; justify-content:space-between; gap:12px; }
+    .spark { position:fixed; width:3px; height:3px; border-radius:50%; background:var(--gold); opacity:.6; pointer-events:none; animation: twinkle 3s ease-in-out infinite; }
+    .toast { position:fixed; left:50%; bottom:24px; transform:translate(-50%,20px); opacity:0; padding:10px 16px; background:#24221d; border:1px solid var(--line); color:var(--text); font-size:12px; transition:.25s; z-index:5; pointer-events:none; }
+    .toast.show { opacity:1; transform:translate(-50%,0); }
+    @keyframes twinkle { 0%,100% { opacity:.12; transform:scale(.7); } 50% { opacity:.8; transform:scale(1.4); } }
+    @keyframes rise { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    @media (max-width:520px) {
+      .shell { width:min(100% - 32px,760px); }
+      header { padding:20px 0; }
+      main { padding-top:54px; }
+      .date-card { padding:19px; }
+      .countdown { gap:6px; }
+      .time-unit { padding:14px 2px 12px; }
+      .actions .btn { flex:1; }
+      .section { margin-top:60px; }
+      footer { flex-direction:column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="spark" style="top:17%;left:13%;animation-delay:.3s"></div>
+  <div class="spark" style="top:29%;right:16%;animation-delay:1.2s"></div>
+  <div class="spark" style="top:62%;left:8%;animation-delay:1.8s"></div>
+  <div class="spark" style="top:76%;right:11%;animation-delay:.7s"></div>
+  <div class="shell">
+    <header>
+      <div class="brand">A LITTLE CELEBRATION</div>
+      <div class="edition">2026 · EDITION 12.06</div>
+    </header>
+
+    <main>
+      <div class="eyebrow">A day worth celebrating</div>
+      <h1>Today is<br><span>your day.</span></h1>
+      <p class="intro">日子照常向前，而今天值得被认真标记。<br>愿这份小小的问候，为你的新一岁添一点温柔。</p>
+
+      <div class="date-card">
+        <div>
+          <div class="date-label">SAVE THIS DATE · 生日快乐</div>
+          <div class="date-value">2026 / 12 / 06</div>
+        </div>
+        <div class="date-mark">06</div>
+      </div>
+
+      <div class="date-label" id="countdown-label">距离生日还有</div>
+      <div class="countdown" aria-label="生日倒计时">
+        <div class="time-unit"><span class="time-number" id="days">00</span><span class="time-name">DAYS</span></div>
+        <div class="time-unit"><span class="time-number" id="hours">00</span><span class="time-name">HOURS</span></div>
+        <div class="time-unit"><span class="time-number" id="minutes">00</span><span class="time-name">MINUTES</span></div>
+        <div class="time-unit"><span class="time-number" id="seconds">00</span><span class="time-name">SECONDS</span></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="open-message">开启生日问候</button>
+        <button class="btn btn-ghost" id="share-button">分享这份祝福</button>
+      </div>
+
+      <section class="section" id="greeting">
+        <div class="section-kicker">A NOTE FOR YOU · 01</div>
+        <h2>写给今天的主角</h2>
+        <p class="intro">不需要很盛大的开场，一句简单的祝福也值得被好好送达。</p>
+        <article class="message" id="message" aria-live="polite">
+          <p>生日快乐！</p>
+          <p>恭喜你又解锁了新的一岁。愿接下来的日子里，你能遇见更多值得期待的事情，也能拥有面对小小烦恼时的从容。</p>
+          <p>希望新的一岁，学习和生活都顺顺利利；有认真努力后的收获，也有不必赶路、可以好好休息的时刻。</p>
+          <p>愿你保持自己的节奏，去做喜欢的事，去看想看的风景。平安、健康、开心，这些简单的愿望都能慢慢实现。</p>
+          <div class="signature">Have a lovely year ahead.</div>
+        </article>
+      </section>
+
+      <section class="section">
+        <div class="section-kicker">A SMALL WISH · 02</div>
+        <h2>关于新的一岁</h2>
+        <blockquote class="quote">愿你所行皆坦途，所遇皆美好。<br>不必事事完美，只愿时时自在。</blockquote>
+      </section>
+    </main>
+
+    <footer>
+      <span>MADE WITH GOOD WISHES</span>
+      <span>ONE DAY · ONE NEW BEGINNING</span>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script>
+    // 生日日期使用访问者设备的本地时区；如需修改，请调整这里。
+    const birthday = new Date(2026, 11, 6, 0, 0, 0);
+    const $ = (id) => document.getElementById(id);
+
+    function updateCountdown() {
+      const now = new Date();
+      const diff = birthday.getTime() - now.getTime();
+      if (diff <= 0) {
+        $("countdown-label").textContent = "今天是值得庆祝的一天";
+        $("days").textContent = "00";
+        $("hours").textContent = "00";
+        $("minutes").textContent = "00";
+        $("seconds").textContent = "00";
+        return;
+      }
+      const seconds = Math.floor(diff / 1000);
+      $("days").textContent = String(Math.floor(seconds / 86400)).padStart(2, "0");
+      $("hours").textContent = String(Math.floor((seconds % 86400) / 3600)).padStart(2, "0");
+      $("minutes").textContent = String(Math.floor((seconds % 3600) / 60)).padStart(2, "0");
+      $("seconds").textContent = String(seconds % 60).padStart(2, "0");
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    $("open-message").addEventListener("click", () => {
+      const message = $("message");
+      message.classList.add("show");
+      $("open-message").textContent = "祝福已送达";
+      $("open-message").disabled = true;
+      $("open-message").style.opacity = ".72";
+      $("greeting").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    function toast(text) {
+      const el = $("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    $("share-button").addEventListener("click", async () => {
+      const shareData = {
+        title: "生日快乐 · For Your Day",
+        text: "一份简单的生日问候，愿你新的一岁平安、顺利、开心。",
+        url: location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+        } else if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(location.href);
+          toast("网页链接已复制");
+        } else {
+          toast("部署到 HTTPS 网站后即可使用分享功能");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") toast("暂时无法分享，请复制浏览器地址");
+      }
+    });
+  </script>
+</body>
+</html>
